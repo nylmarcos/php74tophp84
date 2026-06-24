@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  php74:
+    build:
+      context: ./php74
+    volumes:
+      - ./app:/var/www/html
+    networks:
+      - lab-network
+
+  nginx74:
+    image: nginx:alpine
+    ports:
+      - "8074:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./php74/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php74
+    networks:
+      - lab-network
+
+  php84:
+    build:
+      context: ./php84
+    volumes:
+      - ./app:/var/www/html
+    networks:
+      - lab-network
+
+  nginx84:
+    image: nginx:alpine
+    ports:
+      - "8084:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./php84/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php84
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
